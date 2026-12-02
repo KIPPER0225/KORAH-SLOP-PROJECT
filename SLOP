@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4f7f2" />
+  <title>Energy, Engineered — New discoveries in chemical engineering</title>
+  <style>
+    :root {
+      --ink: #172c28;
+      --muted: #62716a;
+      --paper: #f4f7f2;
+      --card: #fffefa;
+      --green: #246c52;
+      --lime: #c9ec86;
+      --line: #dce5db;
+      --orange: #f2a76d;
+      --shadow: 0 18px 50px rgba(28, 54, 43, 0.09);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+
+    .topbar {
+      width: min(1160px, calc(100% - 40px));
+      margin: 0 auto;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--green);
+      color: white;
+      font-size: 18px;
+    }
+    .nav {
+      display: flex;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .nav a { text-decoration: none; }
+    .nav a:hover { color: var(--green); }
+
+    .hero {
+      width: min(1160px, calc(100% - 40px));
+      margin: 26px auto 68px;
+      padding: clamp(32px, 6vw, 76px);
+      min-height: 450px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 35px;
+      border-radius: 32px;
+      background:
+        radial-gradient(circle at 83% 18%, rgba(201,236,134,.2), transparent 28%),
+        linear-gradient(135deg, #173e34, #1e5947 65%, #267456);
+      color: white;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 50%;
+      right: 4%;
+      top: 16%;
+      box-shadow: 0 0 0 40px rgba(255,255,255,.035), 0 0 0 80px rgba(255,255,255,.025);
+      pointer-events: none;
+    }
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      color: var(--lime);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .eyebrow span {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--lime);
+    }
+    h1 {
+      max-width: 650px;
+      margin: 18px 0;
+      font-size: clamp(42px, 6.4vw, 76px);
+      line-height: .99;
+      letter-spacing: -.065em;
+    }
+    .hero p {
+      max-width: 550px;
+      color: rgba(255,255,255,.78);
+      font-size: 17px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 27px; }
+    .button {
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 19px;
+      display: inline-flex;
+      gap: 9px;
+      align-items: center;
+      text-decoration: none;
+      font-weight: 750;
+      font-size: 14px;
+      transition: transform .2s, background .2s;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button.primary { background: var(--lime); color: var(--ink); }
+    .button.secondary { color: white; border: 1px solid rgba(255,255,255,.3); }
+
+    .hero-art {
+      z-index: 1;
+      min-height: 270px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+    .orb {
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 35% 28%, #e3ffae 0 5%, transparent 6%),
+        radial-gradient(circle at 64% 67%, #f2a76d 0 7%, transparent 8%),
+        radial-gradient(circle at 39% 70%, #92d9b8 0 9%, transparent 10%),
+        radial-gradient(circle at 64% 35%, #b5e5ff 0 6%, transparent 7%),
+        radial-gradient(circle at 50% 45%, #c9ec86, #70b889 42%, #246c52 70%);
+      box-shadow: inset -20px -24px 50px rgba(15,54,40,.4), 0 0 80px rgba(201,236,134,.2);
+      position: relative;
+    }
+    .orbit {
+      position: absolute;
+      width: 310px;
+      height: 116px;
+      border: 1px solid rgba(230,255,220,.6);
+      border-radius: 50%;
+      transform: rotate(-24deg);
+    }
+    .orbit::before {
+      content: "";
+      position: absolute;
+      width: 13px; height: 13px;
+      border-radius: 50%;
+      top: 4px; left: 44px;
+      background: var(--orange);
+      box-shadow: 0 0 18px var(--orange);
+    }
+    .float-label {
+      position: absolute;
+      right: 0;
+      bottom: 20px;
+      padding: 9px 13px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.13);
+      backdrop-filter: blur(8px);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .section {
+      width: min(1160px, calc(100% - 40px));
+      margin: 0 auto 76px;
+    }
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .section-heading h2 {
+      max-width: 620px;
+      margin: 8px 0 0;
+      font-size: clamp(28px, 4vw, 43px);
+      line-height: 1.1;
+      letter-spacing: -.05em;
+    }
+    .section-heading p { max-width: 380px; margin: 0; color: var(--muted); font-size: 14px; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 9px; margin: 26px 0 20px; }
+    .filter {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 14px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .filter:hover, .filter.active { background: var(--ink); color: white; border-color: var(--ink); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      min-height: 340px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--card);
+      box-shadow: 0 4px 16px rgba(28,54,43,.025);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .tag {
+      border-radius: 999px;
+      background: #e9f3e8;
+      color: var(--green);
+      padding: 6px 10px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      font-weight: 800;
+    }
+    .year { color: #89958e; font-size: 12px; font-weight: 700; }
+    .icon {
+      width: 48px; height: 48px;
+      margin: 22px 0 10px;
+      display: grid; place-items: center;
+      border-radius: 15px;
+      background: #f1f5e8;
+      font-size: 24px;
+    }
+    .card h3 { margin: 3px 0 9px; font-size: 20px; line-height: 1.2; letter-spacing: -.035em; }
+    .card p { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+    .why { border-top: 1px solid var(--line); padding-top: 13px; margin-top: auto; color: #455951; font-size: 12px; }
+    .why strong { color: var(--green); }
+    .read-link { display: inline-flex; margin-top: 15px; color: var(--green); font-size: 13px; font-weight: 800; text-decoration: none; }
+    .read-link:hover { text-decoration: underline; }
+
+    .explainer {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 34px;
+      padding: clamp(25px, 5vw, 48px);
+      border-radius: 28px;
+      background: #e8efe2;
+    }
+    .explainer h2 { margin: 8px 0; font-size: clamp(28px, 4vw, 42px); line-height: 1.05; letter-spacing: -.05em; }
+    .explainer > div > p { color: var(--muted); font-size: 14px; }
+    .steps { display: grid; gap: 12px; }
+    .step {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 14px;
+      padding: 16px;
+      border: 1px solid #d5e1d1;
+      background: rgba(255,255,255,.62);
+      border-radius: 16px;
+    }
+    .step-number {
+      width: 36px; height: 36px;
+      display: grid; place-items: center;
+      border-radius: 12px;
+      background: var(--green); color: white; font-weight: 800;
+    }
+    .step h3 { margin: 0 0 3px; font-size: 15px; }
+    .step p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    .note {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-left: 3px solid var(--orange);
+      background: #fff8ef;
+      border-radius: 0 13px 13px 0;
+      color: #69533e;
+      font-size: 13px;
+    }
+    footer {
+      padding: 28px 20px 38px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+    }
+    footer a { color: var(--green); font-weight: 700; }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-art { min-height: 220px; }
+      .orb { width: 180px; height: 180px; }
+      .orbit { width: 250px; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .explainer { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .topbar, .hero, .section { width: min(100% - 28px, 1160px); }
+      .nav { gap: 12px; font-size: 12px; }
+      .hero { margin-top: 10px; border-radius: 22px; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: 300px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Energy Engineered home">
+      <span class="brand-mark">✳</span>
+      <span>Energy, Engineered</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#discoveries">Discoveries</a>
+      <a href="#how-it-works">How it works</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span></span> Research, made clear</div>
+        <h1>Small molecules.<br />Big energy ideas.</h1>
+        <p>
+          Chemical engineers design the materials and processes behind cleaner
+          energy. Here are a few recent research directions, explained simply.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#discoveries">Explore discoveries <span>↓</span></a>
+          <a class="button secondary" href="#how-it-works">Start with the basics</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit"></div>
+        <div class="orb"></div>
+        <div class="float-label">Chemistry meets energy ⚡</div>
+      </div>
+    </section>
+
+    <section class="section" id="discoveries">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow" style="color:var(--green)"><span></span> The research</div>
+          <h2>Three ways engineers are rethinking energy</h2>
+        </div>
+        <p>These studies are promising steps. Most are still being tested and need more work before widespread use.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter research cards">
+        <button class="filter active" data-filter="all" aria-pressed="true">All topics</button>
+        <button class="filter" data-filter="carbon" aria-pressed="false">Carbon capture</button>
+        <button class="filter" data-filter="fuels" aria-pressed="false">Clean fuels</button>
+        <button class="filter" data-filter="cells" aria-pressed="false">Fuel cells</button>
+      </div>
+
+      <div class="cards">
+        <article class="card" data-topic="fuels carbon">
+          <div class="card-top"><span class="tag">Carbon → products</span><span class="year">2025</span></div>
+          <div class="icon" aria-hidden="true">🧪</div>
+          <h3>A simpler route from CO₂ to a useful chemical</h3>
+          <p>
+            Researchers tested a membrane-free electrochemical setup that turns
+            carbon dioxide into formic acid, a chemical used in industry.
+            The reactor design aims to make the process more efficient.
+          </p>
+          <div class="why"><strong>Why it matters:</strong> Renewable electricity could help make useful chemicals from captured carbon.</div>
+          <a class="read-link" href="https://www.nature.com/articles/s41467-025-64306-0" target="_blank" rel="noopener noreferrer">Read the research ↗</a>
+        </article>
+
+        <article class="card" data-topic="carbon">
+          <div class="card-top"><span class="tag">Capture CO₂</span><span class="year">2024</span></div>
+          <div class="icon" aria-hidden="true">🌬️</div>
+          <h3>Using electricity to help capture carbon</h3>
+          <p>
+            One research approach uses electrically switched materials to grab
+            and release CO₂. Researchers are working on making these systems
+            stable, efficient, and easier to scale.
+          </p>
+          <div class="why"><strong>Why it matters:</strong> A system that runs on clean electricity might fit more easily with wind and solar power.</div>
+          <a class="read-link" href="https://www.nature.com/articles/s44286-023-00003-3" target="_blank" rel="noopener noreferrer">Read the research ↗</a>
+        </article>
+
+        <article class="card" data-topic="cells fuels">
+          <div class="card-top"><span class="tag">Fuel cells</span><span class="year">2024</span></div>
+          <div class="icon" aria-hidden="true">🌱</div>
+          <h3>A fuel-cell layer inspired by plant roots</h3>
+          <p>
+            A root-inspired porous layer was designed to help water leave a
+            hydrogen fuel cell while still letting gases move through it.
+            In lab tests, the design produced strong power output.
+          </p>
+          <div class="why"><strong>Why it matters:</strong> Better water movement can help a fuel cell keep working efficiently.</div>
+          <a class="read-link" href="https://www.sciencedirect.com/science/article/abs/pii/S1385894724059138" target="_blank" rel="noopener noreferrer">Read the research ↗</a>
+        </article>
+      </div>
+
+      <div class="note">
+        <strong>A quick reality check:</strong> A promising lab result is not the same as a finished product.
+        Cost, durability, energy use, and environmental impact all matter when a process is scaled up.
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="explainer">
+        <div>
+          <div class="eyebrow" style="color:var(--green)"><span></span> The big picture</div>
+          <h2>What does chemical engineering have to do with energy?</h2>
+          <p>
+            It connects chemistry to real equipment and large-scale processes.
+            Engineers ask how to make a reaction work reliably, use less energy,
+            and produce less waste.
+          </p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <div><h3>Choose the ingredients</h3><p>Water, captured carbon, or other materials can be starting points for a process.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div><h3>Design the reaction</h3><p>Catalysts, membranes, and electrodes help guide how molecules change.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <div><h3>Make it practical</h3><p>Engineers test whether the process can work safely, affordably, and at a useful scale.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Made for curious minds · Research links go to the original papers and publishers.
+    <br />This page summarizes research in plain language; it is not a claim that these technologies are ready for everyday use.
+  </footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll(".filter");
+    const researchCards = document.querySelectorAll(".card");
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const chosenTopic = button.dataset.filter;
+
+        filterButtons.forEach((item) => {
+          const isActive = item === button;
+          item.classList.toggle("active", isActive);
+          item.setAttribute("aria-pressed", String(isActive));
+        });
+
+        researchCards.forEach((card) => {
+          const topics = card.dataset.topic.split(" ");
+          card.hidden = chosenTopic !== "all" && !topics.includes(chosenTopic);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
